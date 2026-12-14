@@ -765,8 +765,14 @@ else ()
     find_library(HPDF_LIBRARY NAMES hpdf hpdfd HINTS lib REQUIRED)
 endif ()
 
+add_library(libharu::hpdf STATIC IMPORTED)
+set_target_properties(libharu::hpdf PROPERTIES
+    IMPORTED_LOCATION "${HPDF_LIBRARY}"
+    INTERFACE_LINK_LIBRARIES "PNG::PNG;ZLIB::ZLIB"
+)
+
 target_link_libraries(libslic3r_gui libslic3r cereal imgui imguizmo minilzo GLEW::GLEW OpenGL::GL hidapi
-    ${HPDF_LIBRARY}
+    libharu::hpdf
     ${wxWidgets_LIBRARIES} glfw libcurl OpenSSL::SSL OpenSSL::Crypto)
 #target_link_libraries(libslic3r_gui libslic3r cereal imgui imguizmo minilzo GLEW::GLEW OpenGL::GL hidapi libcurl OpenSSL::SSL OpenSSL::Crypto ${wxWidgets_LIBRARIES} glfw)
 
