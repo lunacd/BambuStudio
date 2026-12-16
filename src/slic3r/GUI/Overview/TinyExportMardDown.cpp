@@ -41,7 +41,7 @@ bool copy_image_file(const std::string &src, const boost::filesystem::path &dest
     if (src.empty() || !fs::exists(src, ec))
         return false;
     fs::create_directories(dest.parent_path(), ec);
-    fs::copy_file(src, dest, fs::copy_option::overwrite_if_exists, ec);
+    fs::copy_file(src, dest, fs::copy_options::overwrite_existing, ec);
     if (ec) {
         BOOST_LOG_TRIVIAL(warning) << "assembly markdown export: failed to copy image "
                                    << src << " -> " << dest.string()

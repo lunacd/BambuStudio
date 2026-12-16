@@ -126,7 +126,9 @@ bool TCPConsole::run_queue()
 
         auto endpoints = m_resolver.resolve(m_host_name, m_port_name);
 
-        m_socket.async_connect(endpoints->endpoint(),
+        boost::asio::async_connect(
+            m_socket,
+            endpoints,
             boost::bind(&TCPConsole::handle_connect, this, _1)
         );
 
