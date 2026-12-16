@@ -1,0 +1,44 @@
+Index: openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5/openvdb/openvdb/CMakeLists.txt
+===================================================================
+--- openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5.orig/openvdb/openvdb/CMakeLists.txt
++++ openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5/openvdb/openvdb/CMakeLists.txt
+@@ -119,7 +119,7 @@ endif()
+ 
+ find_package(Threads REQUIRED)
+ 
+-find_package(Boost ${MINIMUM_BOOST_VERSION} REQUIRED COMPONENTS iostreams system)
++find_package(Boost ${MINIMUM_BOOST_VERSION} REQUIRED COMPONENTS iostreams)
+ if(OPENVDB_FUTURE_DEPRECATION AND FUTURE_MINIMUM_BOOST_VERSION)
+   # The X.Y.Z boost version value isn't available until CMake 3.14
+   set(FULL_BOOST_VERSION "${Boost_MAJOR_VERSION}.${Boost_MINOR_VERSION}.${Boost_SUBMINOR_VERSION}")
+@@ -241,8 +241,7 @@ endif()
+ # other headers.
+ 
+ list(APPEND OPENVDB_CORE_DEPENDENT_LIBS
+-  Boost::iostreams
+-  Boost::system)
++  Boost::iostreams)
+ 
+ if(WIN32)
+   # Boost headers contain #pragma commands on Windows which causes Boost
+Index: openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5/cmake/FindOpenVDB.cmake
+===================================================================
+--- openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5.orig/cmake/FindOpenVDB.cmake
++++ openvdb-a68fd58d0e2b85f01adeb8b13d7555183ab10aa5/cmake/FindOpenVDB.cmake
+@@ -473,7 +473,7 @@ if(NOT OPENVDB_USE_STATIC_LIBS AND NOT B
+   set(Boost_USE_STATIC_LIBS OFF)
+ endif()
+ 
+-find_package(Boost REQUIRED COMPONENTS iostreams system)
++find_package(Boost REQUIRED COMPONENTS iostreams)
+ 
+ # Add deps for pyopenvdb
+ # @todo track for numpy
+@@ -650,7 +650,6 @@ endif()
+ 
+ set(_OPENVDB_VISIBLE_DEPENDENCIES
+   Boost::iostreams
+-  Boost::system
+ )
+ 
+ if(OpenVDB_USES_IMATH_HALF)
